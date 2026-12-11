@@ -29,6 +29,7 @@ export default async function JobPage({ params, searchParams }) {
   return (
     <>
       <PageHeader title={`#${job.number} ${job.title}`} back={["/app/jobs", o.jobs.title]}>
+        {job.status === "done" && user.role !== "worker" ? <ButtonLink href={`/app/invoices/new?customer=${job.customer?.id}&job=${id}`}>{o.invoices.forJob}</ButtonLink> : null}
         {job.status !== "invoiced" ? <ButtonLink href={`/app/jobs/${id}/edit`} kind="secondary">{o.common.edit}</ButtonLink> : null}
       </PageHeader>
       {warnings.map(([u, n]) => (

@@ -34,7 +34,10 @@ export default async function OfficeLayout({ children }) {
     ["/app/plan", o.nav.plan],
     ["/app/jobs", o.nav.jobs],
     ["/app/customers", o.nav.customers],
+    ["/app/quotes", o.nav.quotes],
+    ["/app/invoices", o.nav.invoices],
     ["/app/people", o.nav.people],
+    ["/app/settings", o.nav.settings],
   ];
   return (
     <div className="flex min-h-dvh flex-col bg-slate-50 md:flex-row">

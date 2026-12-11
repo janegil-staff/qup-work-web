@@ -5,7 +5,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { office, officeError } from "@/lib/office";
+import { attempt } from "@/lib/attempt";
 import { osloToIso } from "@/lib/time";
 
 const text = (form, name) => String(form.get(name) ?? "").trim();
@@ -14,18 +14,6 @@ const optional = (form, name) => text(form, name) || undefined;
 function addressFrom(form) {
   const address = { street: optional(form, "street"), postalCode: optional(form, "postalCode"), city: optional(form, "city") };
   return Object.values(address).some(Boolean) ? address : undefined;
-}
-
-/** Runs an API call; on failure returns { error, values } for the form instead of throwing. */
-async function attempt(form, fn) {
-  const { t, call } = await office();
-  try {
-    return { ok: await fn(call) };
-  } catch (err) {
-    // keep what was typed; several ticked people stay a list
-    const values = form ? { ...Object.fromEntries(form), assignees: form.getAll("assignees").map(String) } : {};
-    return { error: officeError(t, err), fields: (err.details ?? []).map((d) => String(d.path).split(".")[0]), values };
-  }
 }
 
 // ── Customers ──

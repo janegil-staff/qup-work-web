@@ -19,6 +19,8 @@ export default async function CustomerPage({ params }) {
     <>
       <PageHeader title={c.name} back={["/app/customers", o.customers.title]}>
         <ButtonLink href={`/app/jobs/new?customer=${id}`}>{o.customers.newJob}</ButtonLink>
+        <ButtonLink href={`/app/quotes/new?customer=${id}`} kind="secondary">{o.quotes.new}</ButtonLink>
+        <ButtonLink href={`/app/invoices/new?customer=${id}`} kind="secondary">{o.invoices.new}</ButtonLink>
         <ButtonLink href={`/app/customers/${id}/edit`} kind="secondary">{o.common.edit}</ButtonLink>
       </PageHeader>
       {c.archived ? <Notice tone="warn">{o.customers.archived}</Notice> : null}

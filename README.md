@@ -26,6 +26,11 @@ The office's web app, under `/app` (owner and office; workers are pointed to the
 - **Jobs:** a list with search and a status filter; making and changing a job (customer, time, people, priority, address). A warning when someone is already booked at that time. Moving a job along (plan, start, finish, cancel with a reason), and seeing what the workers logged: checklist, hours, materials, notes, photos and the customer's signature. Download the work report as a PDF or email it to the customer.
 - **Customers:** a list with search, making and changing customers, their jobs, archiving, and deleting customers that have no jobs.
 - **People:** invite workers and office staff, resend or withdraw invites. The owner can change roles and turn people off.
+- **Quotes:** write a quote with lines and live totals, send it (by email, or share the link), and record the customer's answer if it came by phone. An accepted quote becomes a job, and can be invoiced at its fixed price.
+- **Invoices:** make an invoice from finished jobs (their hours and materials), from an accepted quote, and/or your own lines. Send it with number, KID and due date; remind, mark as paid, or credit it with a credit note. Outstanding and overdue totals at the top; overdue invoices also on the overview.
+- **Settings:** the company's details, invoicing (bank account, hourly rate, days to pay, VAT, KID), card payments through Stripe Connect, the Qup Work subscription (Stripe Checkout and the billing portal), and your own profile. Only the owner can change the company, its invoicing and its payments.
+
+The links in the API's emails and Stripe's return addresses (`/quotes/:id`, `/invoices/:id`, `/settings/…`) redirect to these pages.
 
 All times are Norwegian time (Europe/Oslo), also across the summer-time changes.
 
@@ -59,14 +64,14 @@ In qupwork-api's `.env`, `WEB_URL` should be this site's address (links in email
 | --- | --- |
 | `API_URL` | Where qupwork-api runs, seen from this server |
 | `WEB_SERVER_KEY` | The same secret as in the API, for per-visitor limits |
-| `QUPWORK_PRICE` | The price on the front page (kr per month, excl. VAT) |
+| `QUPWORK_PRICE` | The price on the front page and the subscription page (kr per month, excl. VAT). Keep it the same as the Stripe price. |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | The contact address on the privacy page and in the footer |
 | `NEXT_PUBLIC_APP_STORE_URL`, `NEXT_PUBLIC_PLAY_STORE_URL` | The app in the stores; the buttons say "coming soon" until set |
 
 ## Checks
 
 ```bash
-npm test        # formatting, tokens, language choice, both languages complete, Oslo time and the week board
+npm test        # formatting, tokens, language choice, both languages complete, Oslo time, the week board, and money
 npm run build
 ```
 
@@ -75,10 +80,10 @@ npm run build
 ```
 src/app/               pages: front page, register, login, invite, welcome, quote, pay, privacy
 src/app/actions.js     every public form posts here (server actions)
-src/app/app/           the office: overview, plan, jobs, customers, people, and their actions.js
+src/app/app/           the office: overview, plan, jobs, customers, quotes, invoices, people, settings; actions.js and money-actions.js
 src/proxy.js           renews the sign-in before /app pages
-src/components/        header, footer, language switch, form pieces, quote and invoice lines, job and customer forms
-src/lib/               the API caller, session cookies, language, formatting, Oslo time, texts (dict/), privacy policy
+src/components/        header, footer, language switch, form pieces, the line editor, quote, invoice, job and customer forms
+src/lib/               the API caller, session cookies, language, formatting, money, Oslo time, texts (dict/), privacy policy
 test/                  Node tests for the plain parts
 ```
 

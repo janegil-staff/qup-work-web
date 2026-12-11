@@ -42,6 +42,26 @@ export function StatusBadge({ status, o }) {
   return <span className={`inline-block rounded-full px-2 py-0.5 text-xs font-semibold ${statusLook(status)}`}>{o.status[status] ?? status}</span>;
 }
 
+const DOC_LOOK = {
+  draft: "bg-slate-100 text-slate-700",
+  sent: "bg-blue-100 text-blue-800",
+  accepted: "bg-emerald-100 text-emerald-800",
+  paid: "bg-emerald-100 text-emerald-800",
+  declined: "bg-red-100 text-red-800",
+  overdue: "bg-red-100 text-red-800",
+  expired: "bg-amber-100 text-amber-800",
+  credited: "bg-violet-100 text-violet-800",
+};
+
+/** A quote's status as the office sees it: "expired" when sent and past its date. */
+export const quoteState = (q) => (q.expired ? "expired" : q.status);
+/** An invoice's status as the office sees it: "overdue" when sent and past due. */
+export const invoiceState = (i) => (i.overdue ? "overdue" : i.status);
+
+export function DocBadge({ state, names }) {
+  return <span className={`inline-block rounded-full px-2 py-0.5 text-xs font-semibold ${DOC_LOOK[state] ?? DOC_LOOK.draft}`}>{names[state] ?? state}</span>;
+}
+
 export function Card({ children, className = "" }) {
   return <section className={`rounded-xl border border-slate-200 bg-white p-5 ${className}`}>{children}</section>;
 }

@@ -3,8 +3,11 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { fill } from "@/lib/format";
 
-export function ActionButton({ action, children, confirm, kind = "secondary", done, className = "" }) {
+// `done(result)` gives the text after success; from a server page, where functions can't be
+// passed, use `doneText` instead: a text with {name} filled in from the result.
+export function ActionButton({ action, children, confirm, kind = "secondary", done, doneText, className = "" }) {
   const [pending, start] = useTransition();
   const [result, setResult] = useState(null);
   const look =
@@ -31,9 +34,9 @@ export function ActionButton({ action, children, confirm, kind = "secondary", do
         <span role="alert" className="text-sm text-red-700">
           {result.error}
         </span>
-      ) : result && done ? (
+      ) : result && (done || doneText) ? (
         <span role="status" className="text-sm text-emerald-700">
-          {done(result)}
+          {done ? done(result) : fill(doneText, result)}
         </span>
       ) : null}
     </span>
